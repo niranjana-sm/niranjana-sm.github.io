@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niranjana Mundayat | Data Science Portfolio</title>
+
+    <meta name="description"
+        content="Niranjana Mundayat - 4th Year Integrated MSc Data Science Student. Explore my skills, projects and research interests.">
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #263449;
+            line-height: 1.7;
+        }
+
+        a {
+            transition: 0.3s;
+        }
+
+        section {
+            padding: 80px 10%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #123c69;
+            margin-bottom: 40px;
+        }
+
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #1557a0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263449;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #2675b9;
+        }
+
+
+        /* HOME SECTION */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #eaf3ff, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .intro {
+            color: #2675b9;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #123c69;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero h2 {
+            color: #2675b9;
+            font-size: 22px;
+        }
+
+        .hero p {
+            margin: 20px 0;
+            font-size: 17px;
+        }
+
+
+        /* PROFILE PHOTO */
+
+        .hero-image {
+            width: 280px;
+            height: 340px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            background: #d6e9ff;
+            flex-shrink: 0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            background: #1557a0;
+            color: white;
+            border: 2px solid #1557a0;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 8px 8px 8px 0;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #0b376b;
+            border-color: #0b376b;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1557a0;
+        }
+
+        .btn-outline:hover {
+            background: #1557a0;
+            color: white;
+        }
+
+
+        /* ABOUT SECTION */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+        }
+
+
+        /* SKILLS SECTION */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            border-bottom: 4px solid #2675b9;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: #1557a0;
+            margin-bottom: 8px;
+        }
+
+
+        /* PROJECTS SECTION */
+
+        .projects {
+            background: white;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #f5f8fc;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #dce7f3;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .project-card h3 {
+            color: #1557a0;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dcecff;
+            color: #1557a0;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+
+        /* EDUCATION AND EXPERIENCE */
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .timeline-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2675b9;
+            border-radius: 5px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .timeline-card h3 {
+            color: #1557a0;
+        }
+
+        .timeline-card p {
+            margin-top: 8px;
+        }
+
+
+        /* CONTACT SECTION */
+
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 15px;
+        }
+
+        .contact a {
+            color: #1557a0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #123c69;
+            color: white;
+        }
+
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 270px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            section {
+                padding: 55px 6%;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <div class="logo">Niranjana.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="intro">Welcome to my portfolio</p>
+
+            <h1>Niranjana Mundayat</h1>
+
+            <h2>4th Year Integrated MSc Data Science Student</h2>
+
+            <p>
+                I am passionate about Data Science,
+                Machine Learning, Artificial Intelligence
+                and Data Analytics.
+
+                I enjoy exploring datasets, developing
+                predictive models and applying data-driven
+                approaches to solve real-world problems.
+            </p>
+
+            <a href="#projects" class="btn">
+                Explore My Projects
+            </a>
+
+            <a href="resume.pdf" class="btn btn-outline" download>
+                Download Resume
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/niranjana-mundayat-b8a74b255/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline">
+
+                LinkedIn Profile ↗
+
+            </a>
+
+        </div>
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="hero-image">
+
+            <img src="photo_resume.jpeg" alt="Niranjana Mundayat">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT ME SECTION -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+
+            <p>
+                I am currently pursuing my fourth year
+                of Integrated MSc in Data Science.
+                I am interested in exploring how data science,
+                machine learning and artificial intelligence
+                can be applied to solve practical challenges.
+            </p>
+
+            <p>
+                My academic journey has provided me with
+                exposure to programming, statistical analysis,
+                data preprocessing, predictive modelling
+                and database management.
+            </p>
+
+            <p>
+                I am particularly interested in research
+                areas such as Explainable AI, Bayesian Networks,
+                Healthcare AI and Natural Language Processing.
+            </p>
+
+            <p>
+                I continuously work towards expanding
+                my technical knowledge and gaining practical
+                experience through projects and research.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TECHNICAL SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Python</h3>
+                <p>Programming and Data Analysis</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>SQL</h3>
+                <p>Database Management</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Pandas & NumPy</h3>
+                <p>Data Manipulation</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Machine Learning</h3>
+                <p>Predictive Modelling</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tableau</h3>
+                <p>Data Visualization</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>HTML & CSS</h3>
+                <p>Web Development</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Web Programming</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Firebase</h3>
+                <p>Cloud Database</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>TensorFlow</h3>
+                <p>Deep Learning</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Scikit-learn</h3>
+                <p>Machine Learning</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-container">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card">
+
+                <h3>E-Commerce Order Delivery Delay Analysis</h3>
+
+                <p>
+                    Analysed e-commerce order and delivery data
+                    to understand delivery delays, identify
+                    contributing factors and explore predictive
+                    machine learning approaches.
+                </p>
+
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Data Visualization</span>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card">
+
+                <h3>Explainable Bayesian Network for Cybersecurity</h3>
+
+                <p>
+                    Research project exploring an explainable
+                    Bayesian Network framework for cybersecurity
+                    risk assessment using network traffic data.
+                </p>
+
+                <span class="tag">Python</span>
+                <span class="tag">Bayesian Networks</span>
+                <span class="tag">Explainable AI</span>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card">
+
+                <h3>MedicalPatchNet Research Review</h3>
+
+                <p>
+                    Studied a patch-based self-explainable
+                    AI architecture for chest X-ray classification
+                    and its visual explanation capabilities.
+                </p>
+
+                <span class="tag">Deep Learning</span>
+                <span class="tag">Medical AI</span>
+                <span class="tag">Explainable AI</span>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="project-card">
+
+                <h3>Water Refilling Management System</h3>
+
+                <p>
+                    Developed a water refilling management
+                    system using database operations
+                    and web technologies.
+                </p>
+
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+                <span class="tag">JavaScript</span>
+
+            </div>
+
+
+            <!-- PROJECT 5 -->
+
+            <div class="project-card">
+
+                <h3>Student Performance Analysis</h3>
+
+                <p>
+                    Explored student performance data
+                    through exploratory data analysis
+                    and statistical visualizations.
+                </p>
+
+                <span class="tag">Python</span>
+                <span class="tag">Matplotlib</span>
+                <span class="tag">Seaborn</span>
+
+            </div>
+
+
+            <!-- PROJECT 6 -->
+
+            <div class="project-card">
+
+                <h3>Python and Firebase Student Database</h3>
+
+                <p>
+                    Created a cloud-based student record
+                    management application using Python
+                    and Firebase Firestore with CRUD operations.
+                </p>
+
+                <span class="tag">Python</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">NoSQL</span>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- EDUCATION AND EXPERIENCE -->
+
+    <section id="education">
+
+        <h2 class="section-title">Education & Experience</h2>
+
+        <div class="timeline">
+
+
+            <div class="timeline-card">
+
+                <h3>Integrated MSc Data Science</h3>
+
+                <p><strong>Fourth Year Student</strong></p>
+
+                <p>
+                    Developing knowledge in programming,
+                    statistics, machine learning,
+                    data analytics and artificial intelligence.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-card">
+
+                <h3>Data Analyst Intern – Codemonk</h3>
+
+                <p><strong>2-Month Internship</strong></p>
+
+                <p>
+                    Gained exposure to data analytics
+                    and practical analytical workflows.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Get In Touch</h2>
+
+        <p>
+            I am open to internship opportunities,
+            collaborations and professional connections.
+        </p>
+
+        <p>
+            Email:
+
+            <a href="mailto:niranjanamundayat@gmail.com">
+                niranjanamundayat@gmail.com
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+
+            <a
+                href="https://www.linkedin.com/in/niranjana-mundayat-b8a74b255/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Visit My LinkedIn Profile ↗
+
+            </a>
+        </p>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Niranjana Mundayat. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed and Developed using HTML, CSS and JavaScript.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Automatically display the current year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // Smooth scrolling for navigation links
+
+        document.querySelectorAll('nav a').forEach(link => {
+
+            link.addEventListener('click', function(event) {
+
+                const target = document.querySelector(
+                    this.getAttribute('href')
+                );
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
